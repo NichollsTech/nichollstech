@@ -1,3 +1,18 @@
+// mobile dropdown menu
+(function () {
+  var btn = document.querySelector('.navtoggle');
+  var nav = document.getElementById('paavalikko');
+  if (!btn || !nav) return;
+  function setOpen(open) {
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+  }
+  btn.addEventListener('click', function () { setOpen(!nav.classList.contains('open')); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('click', function (e) { if (!e.target.closest('header')) setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+})();
+
 
   // ============================================================
   // CONSENT + PRIVACY POLICY
